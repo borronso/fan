@@ -1,0 +1,158 @@
+/* index.css */
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+    /* Pastel Pink/Blue */
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --text-color: #5d5d5d;
+    /* Softer text for pastel bg */
+    --btn-green: #2ecc71;
+    --btn-red: #ff6b6b;
+    /* Softer red */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    /* Thai-friendly font */
+    background: var(--primary-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-color);
+}
+
+.container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    width: 90%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    /* Allow wrapping */
+    gap: 2rem;
+    min-height: 200px;
+    /* Ensure space for growing buttons */
+}
+
+.btn {
+    border: none;
+    border-radius: 50px;
+    padding: 1.5rem 3rem;
+    /* Larger padding for better touch & scale limits */
+    min-width: 150px;
+    /* Ensure base width */
+    font-size: 1.5rem;
+    /* Larger font */
+    font-family: 'Kanit', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Bouncy effect */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    color: white;
+    white-space: nowrap;
+}
+
+.btn-green {
+    background-color: var(--btn-green);
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.btn-red {
+    background-color: var(--btn-red);
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+
+
+
+
+/* Pop Animation */
+@keyframes pop {
+    0% {
+        transform: scale(var(--scale));
+    }
+
+    50% {
+        transform: scale(calc(var(--scale) + 0.1));
+    }
+
+    100% {
+        transform: scale(var(--scale));
+    }
+}
+
+.anim-pop {
+    animation: pop 0.3s ease-out;
+}
+
+
+/* Shake Animation */
+@keyframes shake {
+    0% {
+        transform: scale(var(--scale)) rotate(0deg);
+    }
+
+    25% {
+        transform: scale(var(--scale)) rotate(-5deg);
+    }
+
+    50% {
+        transform: scale(var(--scale)) rotate(5deg);
+    }
+
+    75% {
+        transform: scale(var(--scale)) rotate(-5deg);
+    }
+
+    100% {
+        transform: scale(var(--scale)) rotate(0deg);
+    }
+}
+
+.anim-shake {
+    animation: shake 0.4s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .button-container {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
